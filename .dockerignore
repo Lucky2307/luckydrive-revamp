@@ -1,0 +1,33 @@
+# Keep the build context small and prevent host artifacts leaking into the image.
+node_modules
+.git
+.gitignore
+.dockerignore
+Dockerfile
+.dockerignore
+
+# Local SQLite data — never bake a dev database into the image
+data
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs, coverage, build output
+*.log
+coverage
+build
+dist
+
+# Editor / OS noise
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Docs & manifests not needed at runtime
+README.md
