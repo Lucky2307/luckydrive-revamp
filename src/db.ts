@@ -38,3 +38,12 @@ db.run(`
 		expires_at TEXT,
 		FOREIGN KEY(user_id) REFERENCES users(id)
 	);`);
+
+db.run(`
+	INSERT OR REPLACE INTO users (id, username, password, size_limit)
+	VALUES (
+		1,
+		'admin',
+		'$argon2id$v=19$m=65536,t=2,p=1$ddbcyBcbAcagei7wSkZFiouX6TqnUQHmTyS5mxGCzeM$+3OIaFatZ3n6LtMhUlfWbgJyNp7h8/oIsLK+LzZO+WI',
+		1024
+	);`)
