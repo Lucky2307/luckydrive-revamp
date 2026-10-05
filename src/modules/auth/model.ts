@@ -5,11 +5,12 @@ import { t, type UnwrapSchema } from "elysia";
  * Single source of truth: the runtime schema *is* the type.
  */
 export const AuthModel = {
-	signInBody: t.Object({
-		code: t.String(),
-	}),
-	signInResponse: t.Object({ user_name: t.String(), user_token: t.String() }),
-	signInInvalid: t.Literal("Invalid Code")
+  SignInBody: t.Object({
+    username: t.String(),
+    password: t.String(),
+  }),
+  SignInResponse: t.Object({ username: t.String(), access_token: t.String() }),
+  SignInInvalid: t.Literal("Invalid username/password"),
 } as const;
 
 /**
@@ -18,5 +19,5 @@ export const AuthModel = {
  * `body: "auth.SignInBody"` once registered via `.model()`.
  */
 export type AuthModel = {
-	[k in keyof typeof AuthModel]: UnwrapSchema<typeof AuthModel[k]>;
+  [k in keyof typeof AuthModel]: UnwrapSchema<(typeof AuthModel)[k]>;
 };
