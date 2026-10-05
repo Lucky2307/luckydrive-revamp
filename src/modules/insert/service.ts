@@ -10,7 +10,7 @@ export abstract class Insert {
 
     return {
       message: "Insert skipped",
-      videoUrl: `https://${Bun.env.AWS_CLOUDFRONT_URL}/${body.videoId}.mp4`
+      videoUrl: `https://${Bun.env.AWS_CLOUDFRONT_URL}/${body.videoId}.mp4`,
     };
   }
 }

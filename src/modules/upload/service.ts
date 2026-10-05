@@ -53,7 +53,7 @@ export abstract class Upload {
     if (sizeLimit * 1024 ** 2 < body.videoSize)
       throw status(
         400,
-        "File exceeds the maximum allowed size" satisfies UploadModel["UploadTooLarge"],
+        `File exceeds the maximum allowed size of ${sizeLimit}MB` satisfies UploadModel["UploadTooLarge"],
       );
 
 		const videoId = await getNewId();

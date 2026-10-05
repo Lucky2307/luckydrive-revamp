@@ -9,15 +9,15 @@ export const UploadModel = {
     token: t.String(),
   }),
   UploadBody: t.Object({
-    videoSize: t.Number(),
-    thumbnailSize: t.Number(),
+    videoSize: t.Number({ minimum: 1 }),
+    thumbnailSize: t.Number({ minimum: 1 }),
   }),
   UploadResponse: t.Object({
     videoId: t.String(),
     videoUploadUrl: t.String(),
     thumbnailUploadUrl: t.String(),
   }),
-  UploadTooLarge: t.Literal("File exceeds the maximum allowed size"),
+  UploadTooLarge: t.Literal(`File exceeds the maximum allowed size of ${t.Number()}MB`),
 } as const;
 
 /** Cast every model to a TypeScript type. */

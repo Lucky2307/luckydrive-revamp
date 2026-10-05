@@ -25,9 +25,9 @@ export const db = new Database(DB_PATH, { create: true });
 db.run(`
 	CREATE TABLE IF NOT EXISTS users (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		username TEXT,
-		password TEXT,
-		size_limit INTEGER
+		username TEXT NOT NULL,
+		password TEXT NOT NULL,
+		size_limit INTEGER NOT NULL
 	);`);
 
 db.run(`
