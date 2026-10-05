@@ -9,7 +9,7 @@ export const AuthModel = {
     username: t.String(),
     password: t.String(),
   }),
-  SignInResponse: t.Object({ username: t.String(), access_token: t.String() }),
+  SignInResponse: t.Object({ username: t.String(), accessToken: t.String() }),
   SignInInvalid: t.Literal("Invalid username/password"),
 } as const;
 

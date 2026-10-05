@@ -36,7 +36,7 @@ export abstract class Auth {
 
     return {
       username,
-      access_token: token,
+      accessToken: token,
     };
   }
 }
