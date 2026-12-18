@@ -14,6 +14,15 @@ bun run dev
 
 Open http://localhost:3000/ with your browser to see the result.
 
+## Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Runs the app on http://localhost:3000 with SQLite persisted in the `app-data` volume.
+AWS/S3 settings are read from your shell environment or a local `.env` file.
+
 ## Project Structure
 
 Feature-based (not layer-based), following the
